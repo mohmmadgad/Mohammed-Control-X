@@ -9,8 +9,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Extract project files
+        run: |
+          test -f Mohammed-Control-X-v1.zip
+          unzip -o Mohammed-Control-X-v1.zip -d . -x ".github/workflows/build.yml"
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -24,7 +29,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build debug APK
-        run: gradle -p . assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
